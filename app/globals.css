@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+/* ───────────── Design tokens (light / dark) ───────────── */
+:root {
+  --bg: #f7f4ee;  --sf: #fff;     --ink: #292725;  --hd: #302019;  --mute: #766b62;
+  --line: #e6d9c9; --ac: #527f78; --as: #e3eeeb;   --on: #fff;
+  --tc: #b87958;  --tt: #98583a;
+  --g: #0f9d58;   --gs: #e6f6ee;  --r: #d93036;    --rs: #fdecec;
+  --n: #766b62;   --ns: #f0e9df;  --bg2: #e6d9c9;
+  --deep: #302019; /* dark editorial panels: stay dark in both themes */
+  color-scheme: light;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c1511; --sf: #2a201a; --ink: #f1ebe2; --hd: #f1ebe2; --mute: #b3a699;
+    --line: #3d2f26; --ac: #86bdb4; --as: #1d3a36; --on: #10211f;
+    --tc: #d49a78; --tt: #d9a182;
+    --g: #3ddc97; --gs: #10302a; --r: #ff6b70; --rs: #38191f;
+    --n: #b3a699; --ns: #33261e; --bg2: #251b16;
+    --deep: #241811;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1c1511; --sf: #2a201a; --ink: #f1ebe2; --hd: #f1ebe2; --mute: #b3a699;
+  --line: #3d2f26; --ac: #86bdb4; --as: #1d3a36; --on: #10211f;
+  --tc: #d49a78; --tt: #d9a182;
+  --g: #3ddc97; --gs: #10302a; --r: #ff6b70; --rs: #38191f;
+  --n: #b3a699; --ns: #33261e; --bg2: #251b16;
+  --deep: #241811;
+  color-scheme: dark;
+}
+
+/* Theme-aware colours → utilities like bg-surface, text-muted, border-line */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--sf);
+  --color-ink: var(--ink);
+  --color-heading: var(--hd);
+  --color-muted: var(--mute);
+  --color-line: var(--line);
+  --color-accent: var(--ac);
+  --color-accent-soft: var(--as);
+  --color-on-accent: var(--on);
+  --color-terra: var(--tc);
+  --color-terra-text: var(--tt);
+  --color-pos: var(--g);
+  --color-pos-soft: var(--gs);
+  --color-neg: var(--r);
+  --color-neg-soft: var(--rs);
+  --color-flat: var(--n);
+  --color-flat-soft: var(--ns);
+  --color-sand: var(--bg2);
+  --color-deep: var(--deep);
+
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+}
+
+/* Fixed palette used on the dark editorial sections */
+@theme {
+  --color-cream: #f7f4ee;
+  --color-clay: #d49a78;
+  --color-stone: #c9bdb1;
+  --color-ash: #9b9087;
+  --color-bark: #6b5648;
+  --color-coal: #292725;
+  --color-espresso: #241811;
+  --color-mint: #7ff0bc;
+  --color-blush: #ff9fa3;
+}
+
+/* ───────────── Base ───────────── */
+@layer base {
+  * { border-color: var(--line); }
+  html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); height: 100%; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-sans); }
+
+  h1, h2 { font-family: var(--font-serif); font-weight: 400; color: var(--hd); }
+  h1 em, h2 em { color: var(--tt); }
+  h1 { font-size: clamp(30px, 6vw, 48px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 14px; }
+  h2 { font-size: 24px; letter-spacing: -0.02em; margin: 0 0 12px; }
+  h3 { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute); margin: 18px 0 4px; }
+  p { margin: 0 0 12px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--mute); margin-bottom: 4px; }
+  input, select {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--sf);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+  }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+}
+
+/* ───────────── A few things utilities can't express cleanly ───────────── */
+@layer components {
+  /* faint blueprint grid behind the hero */
+  .hero-grid::before {
+    content: ""; position: absolute; inset: 0; opacity: 0.55; pointer-events: none;
+    background:
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 72px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 72px 100%;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000, transparent);
+    mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000, transparent);
+  }
+  /* ruled paper for the sample report */
+  .paper {
+    background-color: var(--sf);
+    background-image: linear-gradient(var(--line) 1px, transparent 1px);
+    background-size: 100% 28px;
+    background-position: 0 -1px;
+  }
+  /* drop cap for the founder note */
+  .dropcap > p:first-child::first-letter {
+    font: 400 54px/0.8 var(--font-serif); float: left; padding: 6px 8px 0 0; color: var(--tt);
+  }
+  /* scroll-reveal (toggled by <Reveal/>) */
+  .reveal { transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal[data-reveal="hidden"] { opacity: 0; transform: translateY(18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { transition: none; }
+  .reveal[data-reveal="hidden"] { opacity: 1; transform: none; }
+}
